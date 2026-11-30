@@ -10,10 +10,10 @@
   --color-accent-dark: #757575;
 
   /* Typography */
-  --font-size-body: 14px;
-  --font-size-heading: 18px;
-  --font-size-category: 12px;
-  --font-size-price: 18px;
+  --font-size-body: 0.875rem;
+  --font-size-heading: 1.125rem;
+  --font-size-category: 0.75rem;
+  --font-size-price: 1.125rem;
 
   /* Spacing */
   --card-padding: 20px;
