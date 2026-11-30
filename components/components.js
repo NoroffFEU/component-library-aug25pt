@@ -18,28 +18,24 @@ const COMPONENTS = {
   accordions: [
     { name: "FAQ Accordion", folder: "example-faq", author: "Example" },
   ],
-  alerts: [{ name: "Alert Banner", folder: "example-info", author: "Example" }],
+  alerts: [
+    { name: "Alert Banner", folder: "example-info", author: "Example" },
+  ],
   badges: [
     { name: "Status Badge", folder: "example-status", author: "Example" },
   ],
   breadcrumbs: [
     { name: "Breadcrumb Nav", folder: "example-nav", author: "Example" },
   ],
-  buttons: [{ name: "Neon Button", folder: "example-neon", author: "Example" }],
+  buttons: [
+    { name: "Neon Button", folder: "example-neon", author: "Example" },
+  ],
   "buttons-groups": [
-    {
-      name: "Button Group",
-      folder: "example-buttons-group",
-      author: "Example",
-    },
+    { name: "Button Group", folder: "example-buttons-group", author: "Example" },
   ],
   cards: [
     { name: "Profile Card", folder: "example-profile", author: "Example" },
-    {
-      name: "Product Card Mtfjell",
-      folder: "mtfjell",
-      author: "MTFjellStudio",
-    },
+    { name: "Product Card MTFjell", folder: "mtfjell", author: "MTFjellStudio" },
   ],
   carousels: [
     { name: "Image Carousel", folder: "example-slider", author: "Example" },
@@ -57,11 +53,7 @@ const COMPONENTS = {
     { name: "Top Navigation", folder: "example-top", author: "Example" },
   ],
   pagination: [
-    {
-      name: "Numbered Pagination",
-      folder: "example-numbered",
-      author: "Example",
-    },
+    { name: "Numbered Pagination", folder: "example-numbered", author: "Example" },
   ],
   "progress-bars": [
     { name: "Linear Progress", folder: "example-linear", author: "Example" },
@@ -79,11 +71,7 @@ const COMPONENTS = {
     { name: "Content Tabs", folder: "example-content", author: "Example" },
   ],
   toasts: [
-    {
-      name: "Toast Notification",
-      folder: "example-success",
-      author: "Example",
-    },
+    { name: "Toast Notification", folder: "example-success", author: "Example" },
   ],
   tooltips: [
     { name: "Hover Tooltip", folder: "example-hover", author: "Example" },
