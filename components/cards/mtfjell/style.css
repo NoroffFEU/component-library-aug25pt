@@ -205,7 +205,6 @@ body {
   background: rgba(20, 33, 61, 0.6);
 }
 
-/* Covers the whole dialog, so a click on the dialog itself = a click on the backdrop */
 .quickview__inner {
   position: relative;
   display: grid;
@@ -241,7 +240,7 @@ body {
 
 .quickview__title {
   margin: 0;
-  padding-right: 48px; /* room for the close button on mobile */
+  padding-right: 48px;
   font-size: 1.5rem;
   overflow-wrap: anywhere;
 }
