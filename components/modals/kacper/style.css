@@ -47,7 +47,13 @@
 
   /* Fine grain texture on the cards (anti flat colour) */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --card-background: var(--grain), linear-gradient(180deg, var(--color-card-top) 0%, var(--color-card-bottom) 100%);
+  --card-background:
+    var(--grain),
+    linear-gradient(
+      180deg,
+      var(--color-card-top) 0%,
+      var(--color-card-bottom) 100%
+    );
 }
 
 @media (max-width: 768px) {
@@ -76,7 +82,11 @@ body {
   min-height: 100vh;
   font-family: var(--font-family);
   color: var(--color-ink);
-  background: radial-gradient(ellipse at 50% 0%, var(--color-glow) 0%, var(--color-page) 60%);
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--color-glow) 0%,
+    var(--color-page) 60%
+  );
   background-color: var(--color-page);
 }
 
@@ -255,17 +265,35 @@ body:has(.modal[open]) {
   line-height: var(--lh-text);
 }
 
-.modal__slot {
-  padding: var(--space-14) var(--space-16);
-  border: 1px dashed var(--color-slot-line);
+.project-type {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.modal__slot-label {
+.project-type > label {
   font-family: var(--font-family-mono);
   font-size: var(--fs-11);
   font-weight: 500;
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
+}
+
+.project-type > select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem var(--space-16);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.project-type > select:focus-visible {
+  outline: 2.5px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 .modal__actions {

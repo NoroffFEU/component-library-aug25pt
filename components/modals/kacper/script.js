@@ -29,7 +29,15 @@ openButtons.forEach(function (openButton) {
   // Runs after every close: the buttons (form method="dialog"), Esc and the backdrop.
   modal.addEventListener("close", function () {
     if (modal.returnValue === "send") {
-      statusMessage.textContent = "Request sent – we will be in touch.";
+      const projectType = modal.querySelector("[name=project-type]");
+
+      if (projectType.value) {
+        statusMessage.textContent = `Request sent for "${projectType.value}". We will be in touch.`;
+      } else {
+        statusMessage.textContent = "Request sent. We will be in touch.";
+      }
+
+      projectType.value = "";
     }
 
     openButton.focus();
