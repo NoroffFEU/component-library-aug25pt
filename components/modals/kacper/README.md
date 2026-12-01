@@ -8,18 +8,18 @@ Author: Kacper Kij · Issue: #7 · Chain: Kacper → Silje → Mathilde · Desig
 
 1. Copy the `<dialog class="modal">` block from `index.html` and include `style.css` and `script.js` (`defer`).
 2. Give the dialog a unique `id`. Any button with `data-modal-open="that-id"` opens it.
-3. Put your own component inside `.modal__slot` (see the comment in the HTML).
+3. Choose a project type from the optional dropdown or leave it empty. When you select "Send request", the demo confirmation includes the project type if one was selected.
 4. Every button inside the form closes the modal. Its `value` tells you which one was used: read `modal.returnValue` in the `close` event (`"send"`, `"cancel"`, `"close"`, `"backdrop"`).
 5. Change the look through the CSS variables at the top of `style.css`.
 
 ## Keyboard
 
-| Key | Action |
-| --- | --- |
-| Enter / Space on "Open modal" | Opens the modal, focus moves to the close button |
-| Tab / Shift + Tab | Moves between the buttons inside the modal only |
-| Esc | Closes the modal |
-| Enter / Space on a button | Closes the modal with that button's value |
+| Key                           | Action                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| Enter / Space on "Open modal" | Opens the modal, focus moves to the close button                                |
+| Tab / Shift + Tab             | Moves focus between the buttons and the project type dropdown inside the modal. |
+| Esc                           | Closes the modal                                                                |
+| Enter / Space on a button     | Closes the modal with that button's value                                       |
 
 After closing, focus goes back to the button that opened the modal.
 
@@ -34,6 +34,7 @@ After closing, focus goes back to the button that opened the modal.
 - **Strong `:focus-visible` outline** (2.5px, offset), same as in my accordion.
 - **`prefers-reduced-motion`:** the open animation is switched off.
 - **Anti-generic look:** Archivo with extreme weights (100 / 900), IBM Plex Mono for the small label, grain texture on the card, asymmetric two-column layout on desktop, secondary action as a text link instead of a second pill.
+- **Project type dropdown** uses a native `<select>` with a linked label and reuses the modal's colours, typography and focus outline.
 
 ## Known limitations
 
