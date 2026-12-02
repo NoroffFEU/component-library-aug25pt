@@ -123,3 +123,83 @@ body {
     animation: none;
   }
 }
+
+/* Mathilde - Morph Button Styles */
+
+.morph-button-container {
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+}
+
+.morph-button {
+  position: relative;
+  min-width: 9rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.25rem;
+
+  background-color: #f4bfd0;
+  color: #58183f;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+
+  font: inherit;
+  font-weight: bold;
+}
+
+.morph-button:hover:not([aria-disabled="true"]) {
+  background-color: #edabc2;
+}
+
+.morph-button:focus-visible {
+  outline: 0.25rem solid #58183f;
+  outline-offset: 0.25rem;
+}
+
+.morph-button::after {
+  content: "";
+  position: absolute;
+  inset: 0.2rem;
+  border: 0.17rem dashed #a1486b;
+  border-radius: 0.6rem;
+  pointer-events: none;
+}
+
+.morph-button-container[data-state="loading"] .morph-button::after {
+  display: none;
+}
+
+/* Mathilde - Placement and state CSS */
+
+.morph-button,
+.morph-loader {
+  grid-area: 1 / 1;
+}
+
+.morph-loader {
+  pointer-events: none;
+}
+
+.morph-button-container[data-state="loading"] .morph-button {
+  background-color: transparent;
+  cursor: wait;
+}
+
+.morph-button-container[data-state="loading"] .morph-button-label {
+  opacity: 0;
+}
+
+.morph-button-container[data-state="success"] .morph-button {
+  background-color: #58183f;
+  color: #fff7e8;
+}
+
+.morph-status {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
