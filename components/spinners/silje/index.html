@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stitch Loader</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="demo">
+      <div class="morph-button-container" data-state="default">
+        <p class="morph-status" role="status"></p>
+        <button class="morph-button" type="button">
+          <span class="morph-button-label">Save pattern</span>
+        </button>
+        <div class="morph-loader" aria-hidden="true" hidden>
+          <div class="stitch-loader" role="status">
+            <div aria-hidden="true">
+              <div class="needle-and-thread">
+                <span class="needle"></span>
+                <span class="thread"></span>
+              </div>
+
+              <div class="stitches">
+                <span class="stitch"></span>
+                <span class="stitch"></span>
+                <span class="stitch"></span>
+                <span class="stitch"></span>
+                <span class="stitch"></span>
+                <span class="stitch"></span>
+              </div>
+            </div>
+            <p>Loading...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

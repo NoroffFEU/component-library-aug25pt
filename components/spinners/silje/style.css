@@ -1,0 +1,205 @@
+body {
+  margin: 0;
+  background-color: #fff7e8;
+  color: #58183f;
+  font-family: system-ui, sans-serif;
+}
+
+.demo {
+  min-height: 100vh;
+  display: grid;
+  text-align: center;
+  place-items: center;
+}
+
+.needle-and-thread {
+  position: relative;
+  width: 4.5rem;
+  height: 3rem;
+  margin-inline: auto;
+  animation: needle-dip 1.6s ease-in-out infinite;
+}
+
+.needle {
+  position: absolute;
+  bottom: 0;
+  left: 1.4rem;
+  width: 0.35rem;
+  height: 2.7rem;
+  border-radius: 50% 50% 70% 70% / 10% 10% 90% 90%;
+  background-color: #58183f;
+  transform: rotate(30deg);
+  transform-origin: bottom center;
+}
+
+.needle::after {
+  content: "";
+  position: absolute;
+  top: 0.24rem;
+  left: 50%;
+  width: 0.12rem;
+  height: 0.36rem;
+  border-radius: 1rem;
+  background-color: #fff7e8;
+  transform: translateX(-50%);
+}
+
+.thread {
+  position: absolute;
+  top: 0.22rem;
+  left: 2.6rem;
+  width: 1.4rem;
+  height: 0.55rem;
+  border-right: 2px solid #58183f;
+  border-bottom: 2px solid #58183f;
+  border-radius: 0 0 65% 45%;
+}
+
+.stitches {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.6rem;
+  background-color: #f4bfd0;
+}
+
+.stitch {
+  width: 1rem;
+  height: 0.25rem;
+  border-radius: 1rem;
+  background-color: #a1486b;
+  animation: stitch-pulse 1.6s ease-in-out infinite;
+}
+
+/* Each stitch starts 0.12s after the previous one, creating a wave effect from left to right. */
+.stitch:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.stitch:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.stitch:nth-child(4) {
+  animation-delay: 0.36s;
+}
+.stitch:nth-child(5) {
+  animation-delay: 0.48s;
+}
+.stitch:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+@keyframes stitch-pulse {
+  0%,
+  35%,
+  100% {
+    background-color: #a1486b;
+  }
+
+  15% {
+    background-color: #58183f;
+  }
+}
+
+@keyframes needle-dip {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+
+  /* The needle dips down by 0.35rem at 30% of the animation duration. */
+  30% {
+    transform: translateY(0.35rem);
+  }
+}
+
+/* Stop animations for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .stitch,
+  .needle-and-thread {
+    animation: none;
+  }
+}
+
+/* Mathilde - Morph Button Styles */
+
+.morph-button-container {
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+}
+
+.morph-button {
+  position: relative;
+  min-width: 9rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.25rem;
+
+  background-color: #f4bfd0;
+  color: #58183f;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+
+  font: inherit;
+  font-weight: bold;
+}
+
+.morph-button:hover:not([aria-disabled="true"]) {
+  background-color: #edabc2;
+}
+
+.morph-button:focus-visible {
+  outline: 0.25rem solid #58183f;
+  outline-offset: 0.25rem;
+}
+
+.morph-button::after {
+  content: "";
+  position: absolute;
+  inset: 0.2rem;
+  border: 0.17rem dashed #a1486b;
+  border-radius: 0.6rem;
+  pointer-events: none;
+}
+
+.morph-button-container[data-state="loading"] .morph-button::after {
+  display: none;
+}
+
+/* Mathilde - Placement and state CSS */
+
+.morph-button,
+.morph-loader {
+  grid-area: 1 / 1;
+}
+
+.morph-loader {
+  pointer-events: none;
+}
+
+.morph-button-container[data-state="loading"] .morph-button {
+  background-color: transparent;
+  cursor: wait;
+}
+
+.morph-button-container[data-state="loading"] .morph-button-label {
+  opacity: 0;
+}
+
+.morph-button-container[data-state="success"] .morph-button {
+  background-color: #58183f;
+  color: #fff7e8;
+}
+
+.morph-status {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
