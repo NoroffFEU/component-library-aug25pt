@@ -16,7 +16,7 @@ Author: Kacper Kij · Issue: #7 · Chain: Kacper → Silje → Mathilde · Desig
 
 | Key                           | Action                                                                          |
 | ----------------------------- | ------------------------------------------------------------------------------- |
-| Enter / Space on "Open modal" | Opens the modal, focus moves to the close button                                |
+| Enter / Space on "Start a project" | Opens the modal, focus moves to the close button                                |
 | Tab / Shift + Tab             | Moves focus between the buttons and the project type dropdown inside the modal. |
 | Esc                           | Closes the modal                                                                |
 | Enter / Space on a button     | Closes the modal with that button's value                                       |
