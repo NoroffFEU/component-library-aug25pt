@@ -24,7 +24,7 @@ Use `.card-grid` to display multiple cards in a responsive layout.
 
 - `script.js` copies the content from the card the button belongs to (`button.closest(".card-container")`), so the card markup stays the single source of truth and it works for any number of cards.
 - `showModal()` gives the backdrop, Esc to close, focus moved into the dialog and an inert page behind it. The script adds closing on a backdrop click and moves focus back to the button that opened the dialog.
-- Each button has an `aria-label` with the product name (e.g. "View Arc desk lamp") and `aria-haspopup="dialog"`.
+- Each button has an `aria-label` with the product name (e.g. "View product: Arc desk lamp" – it starts with the visible text, so voice control users can say what they see) and `aria-haspopup="dialog"`.
 - To add a card: copy a `.card-container` and keep `data-quickview` on its button.
 - `.quickview__extra` is an empty slot for the next developer in the chain.
 
